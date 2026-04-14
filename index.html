@@ -1,0 +1,481 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --daisy-blush: #F7E8E8;
+    --daisy-rose: #C8748A;
+    --daisy-deep: #7C3050;
+    --daisy-cream: #FBF6F0;
+    --daisy-warm: #E8D5C4;
+    --daisy-charcoal: #2C1F28;
+    --daisy-gold: #C9A96E;
+    --daisy-muted: #8A6A78;
+  }
+  .store-wrap { background: var(--daisy-cream); font-family: var(--font-sans); }
+  .announcement { background: var(--daisy-deep); color: #F7E8E8; text-align: center; padding: 8px 16px; font-size: 12px; letter-spacing: 0.07em; }
+  .navbar { background: #fff; border-bottom: 0.5px solid #E8D5C4; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-size: 19px; font-weight: 500; color: var(--daisy-deep); letter-spacing: 0.06em; }
+  .nav-logo span { color: var(--daisy-rose); }
+  .nav-links { display: flex; gap: 20px; align-items: center; }
+  .nav-links a { font-size: 12px; color: var(--daisy-charcoal); text-decoration: none; letter-spacing: 0.04em; cursor: pointer; }
+  .nav-links a:hover { color: var(--daisy-rose); }
+  .nav-icons { display: flex; gap: 14px; align-items: center; }
+  .nav-icon-btn { background: none; border: none; cursor: pointer; font-size: 15px; color: var(--daisy-charcoal); padding: 4px; }
+  .cart-badge { background: var(--daisy-rose); color: white; font-size: 9px; border-radius: 50%; width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; vertical-align: top; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 460px; }
+  .hero-left { background: var(--daisy-cream); padding: 56px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .hero-left h1 { font-size: 38px; font-weight: 400; color: var(--daisy-deep); line-height: 1.2; margin-bottom: 14px; }
+  .hero-left h1 em { font-style: italic; color: var(--daisy-rose); }
+  .hero-left p { font-size: 14px; color: var(--daisy-muted); line-height: 1.7; margin-bottom: 26px; max-width: 380px; }
+  .hero-btns { display: flex; gap: 10px; }
+  .btn-primary { background: var(--daisy-deep); color: #F7E8E8; border: none; padding: 11px 26px; font-size: 12px; letter-spacing: 0.07em; cursor: pointer; border-radius: 2px; font-family: var(--font-sans); }
+  .btn-primary:hover { background: var(--daisy-rose); }
+  .btn-outline { background: transparent; color: var(--daisy-deep); border: 1px solid var(--daisy-deep); padding: 11px 26px; font-size: 12px; letter-spacing: 0.07em; cursor: pointer; border-radius: 2px; font-family: var(--font-sans); }
+  .hero-right { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .hero-img { overflow: hidden; position: relative; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .hero-img:hover img { transform: scale(1.05); }
+  .hero-img.tall { grid-row: span 2; }
+  .hero-img-label { position: absolute; bottom: 10px; left: 10px; background: rgba(255,255,255,0.92); font-size: 10px; padding: 4px 10px; color: var(--daisy-deep); letter-spacing: 0.06em; }
+
+  .section { padding: 44px 28px; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+  .section-title { font-size: 20px; font-weight: 400; color: var(--daisy-charcoal); letter-spacing: 0.02em; }
+  .section-title span { color: var(--daisy-rose); }
+  .section-link { font-size: 12px; color: var(--daisy-muted); text-decoration: none; letter-spacing: 0.05em; cursor: pointer; border-bottom: 1px solid var(--daisy-warm); padding-bottom: 1px; }
+
+  .categories-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .cat-card { border-radius: 4px; overflow: hidden; cursor: pointer; background: #fff; border: 0.5px solid var(--daisy-warm); }
+  .cat-card:hover .cat-img-wrap img { transform: scale(1.05); }
+  .cat-img-wrap { height: 150px; overflow: hidden; }
+  .cat-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .cat-body { padding: 10px 12px; }
+  .cat-body p { font-size: 12px; font-weight: 500; color: var(--daisy-charcoal); letter-spacing: 0.04em; margin-bottom: 2px; }
+  .cat-body span { font-size: 11px; color: var(--daisy-muted); }
+
+  .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .product-card { background: #fff; border-radius: 4px; overflow: hidden; border: 0.5px solid var(--daisy-warm); cursor: pointer; }
+  .product-card:hover .prod-img-wrap img { transform: scale(1.04); }
+  .prod-img-wrap { height: 230px; overflow: hidden; position: relative; }
+  .prod-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+  .prod-badge { position: absolute; top: 10px; left: 10px; font-size: 10px; padding: 3px 8px; letter-spacing: 0.05em; border-radius: 2px; }
+  .badge-new { background: var(--daisy-deep); color: #F7E8E8; }
+  .badge-sale { background: var(--daisy-rose); color: white; }
+  .badge-luxury { background: var(--daisy-gold); color: #3D2800; }
+  .badge-preloved { background: #5A3878; color: #F0E8FF; }
+  .prod-wishlist { position: absolute; top: 9px; right: 9px; background: white; border: 0.5px solid var(--daisy-warm); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; }
+  .product-info { padding: 11px 13px 13px; }
+  .product-info .brand { font-size: 10px; color: var(--daisy-muted); letter-spacing: 0.07em; margin-bottom: 4px; }
+  .product-info p.name { font-size: 13px; color: var(--daisy-charcoal); margin-bottom: 6px; line-height: 1.35; }
+  .price-row { display: flex; align-items: center; gap: 7px; }
+  .price { font-size: 13px; font-weight: 500; color: var(--daisy-deep); }
+  .price-orig { font-size: 11px; color: var(--daisy-muted); text-decoration: line-through; }
+
+  .bg-blush { background: var(--daisy-blush); }
+  .bg-white { background: #fff; }
+
+  .promo-banner { background: var(--daisy-deep); color: var(--daisy-blush); padding: 44px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .promo-banner h2 { font-size: 26px; font-weight: 400; line-height: 1.35; }
+  .promo-banner h2 em { font-style: italic; color: var(--daisy-gold); }
+  .promo-banner p { font-size: 13px; color: #C8A8B8; margin-top: 7px; }
+  .btn-gold { background: var(--daisy-gold); color: #3D2800; border: none; padding: 12px 28px; font-size: 12px; letter-spacing: 0.07em; cursor: pointer; border-radius: 2px; font-family: var(--font-sans); font-weight: 500; white-space: nowrap; }
+
+  .consign-section { padding: 44px 28px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .consign-text h2 { font-size: 26px; font-weight: 400; color: var(--daisy-charcoal); margin-bottom: 10px; line-height: 1.35; }
+  .consign-text h2 span { color: var(--daisy-rose); }
+  .consign-text p { font-size: 13px; color: var(--daisy-muted); line-height: 1.7; margin-bottom: 18px; }
+  .consign-steps { display: flex; flex-direction: column; gap: 10px; }
+  .step-item { display: flex; align-items: flex-start; gap: 10px; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--daisy-blush); color: var(--daisy-deep); font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-item p { font-size: 13px; color: var(--daisy-charcoal); padding-top: 3px; }
+  .consign-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat-card { background: var(--daisy-cream); border-radius: 8px; padding: 18px; border: 0.5px solid var(--daisy-warm); text-align: center; }
+  .stat-num { font-size: 26px; font-weight: 400; color: var(--daisy-deep); }
+  .stat-label { font-size: 11px; color: var(--daisy-muted); letter-spacing: 0.04em; margin-top: 3px; }
+
+  .instagram-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .insta-img { overflow: hidden; height: 160px; }
+  .insta-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s; }
+  .insta-img:hover img { transform: scale(1.06); }
+
+  .newsletter-section { background: var(--daisy-blush); padding: 44px 28px; text-align: center; }
+  .newsletter-section h2 { font-size: 22px; font-weight: 400; color: var(--daisy-deep); margin-bottom: 7px; }
+  .newsletter-section p { font-size: 13px; color: var(--daisy-muted); margin-bottom: 22px; }
+  .email-form { display: flex; max-width: 400px; margin: 0 auto; }
+  .email-input { flex: 1; padding: 11px 14px; border: 1px solid var(--daisy-warm); border-right: none; font-size: 12px; background: white; outline: none; font-family: var(--font-sans); border-radius: 2px 0 0 2px; }
+  .btn-subscribe { background: var(--daisy-deep); color: var(--daisy-blush); border: none; padding: 11px 18px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; font-family: var(--font-sans); border-radius: 0 2px 2px 0; }
+
+  .store-info { background: var(--daisy-charcoal); color: #E8D5C4; padding: 36px 28px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .info-block h4 { font-size: 11px; letter-spacing: 0.1em; color: var(--daisy-gold); margin-bottom: 12px; font-weight: 500; }
+  .info-block p { font-size: 13px; line-height: 1.8; color: #B89AB0; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 12px; color: #B89AB0; padding: 3px 0; }
+  .hours-row span:first-child { color: #E8D5C4; }
+  .social-links { display: flex; gap: 10px; margin-top: 14px; }
+  .social-btn { background: #3D2C38; border: 0.5px solid #5A4050; color: #E8D5C4; padding: 7px 14px; border-radius: 2px; font-size: 11px; cursor: pointer; letter-spacing: 0.04em; }
+  .footer { background: var(--daisy-charcoal); border-top: 0.5px solid #3D2C38; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
+  .footer p { font-size: 11px; color: #5A4050; }
+  .footer-links { display: flex; gap: 18px; }
+  .footer-links a { font-size: 11px; color: #5A4050; text-decoration: none; cursor: pointer; letter-spacing: 0.03em; }
+  .footer-links a:hover { color: var(--daisy-rose); }
+  .section-divider { height: 1px; background: var(--daisy-warm); margin: 0 28px; }
+</style>
+
+<h2 class="sr-only">Shop The Daisy fashion boutique redesign with real product images, categories, and store information</h2>
+
+<div class="store-wrap">
+
+  <div class="announcement">
+    ✦ Free shipping on orders over $75 &nbsp;|&nbsp; New arrivals added weekly &nbsp;|&nbsp; Monthly $50 gift card giveaway — enter now
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-logo">the <span>DAISY</span></div>
+    <div class="nav-links">
+      <a>Home</a>
+      <a>New Arrivals</a>
+      <a>Preloved ▾</a>
+      <a>Luxury</a>
+      <a>Gift + Home ▾</a>
+      <a>Markdowns</a>
+      <a>Consign With Us</a>
+    </div>
+    <div class="nav-icons">
+      <button class="nav-icon-btn">&#9906;</button>
+      <button class="nav-icon-btn">&#9825;</button>
+      <div style="position:relative;display:inline-block;">
+        <button class="nav-icon-btn">&#128722;</button>
+        <span class="cart-badge">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <h1>Preloved &amp; <em>New</em> Fashion,<br>Curated for You</h1>
+      <p>Discover thoughtfully curated preloved fashion, luxury finds, and beautiful new arrivals — all at the Daisy boutique in Cedar Rapids, Iowa.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Shop New Arrivals</button>
+        <button class="btn-outline">Explore Preloved</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img tall">
+        <img src="https://shopthedaisy.com/cdn/shop/files/17755908617147SFTP68U5PVTD109SCMH_8d970b90-9dbf-4410-865b-228027afd182.png?v=1775591188&width=600" alt="New Clothing" />
+        <div class="hero-img-label">NEW CLOTHING</div>
+      </div>
+      <div class="hero-img">
+        <img src="https://shopthedaisy.com/cdn/shop/files/I323508051-1775426848576FDUDCMTIUBWTSYS2NAA8.jpg?v=1775426892&width=600" alt="Luxury" />
+        <div class="hero-img-label">LUXURY</div>
+      </div>
+      <div class="hero-img">
+        <img src="https://shopthedaisy.com/cdn/shop/files/17545090993580GSH01R0TD4MXIB7AJ2U.png?v=1775846846&width=600" alt="Gift + Home" />
+        <div class="hero-img-label">GIFT + HOME</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section bg-white">
+    <div class="section-header">
+      <h2 class="section-title">Shop by <span>Category</span></h2>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/collections/shutterstock_121189453.jpg?v=1678493122&width=600" alt="New Arrivals" />
+        </div>
+        <div class="cat-body"><p>New Arrivals</p><span>1,461 items</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/collections/7dc2ac4a71eae46eafb4753f597858ba.png?v=1623682816&width=600" alt="Preloved Clothing" />
+        </div>
+        <div class="cat-body"><p>Preloved Fashion</p><span>Clothing · Bags · Shoes</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I323334979-1775421554221F5Q2QYTCMLEMH4D2C1LH.jpg?v=1775421631&width=600" alt="Luxury" />
+        </div>
+        <div class="cat-body"><p>Luxury</p><span>Handbags · Jewelry · Clothing</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/17545090993580GSH01R0TD4MXIB7AJ2U.png?v=1775846846&width=600" alt="Gift + Home" />
+        </div>
+        <div class="cat-body"><p>Gift + Home</p><span>386 items</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/Screenshot_2024-10-22_at_13-59-16_360_F_917606059_loAOmLRG79nJ4oUSLpSUt4Qi7MntnQQQ.jpg_JPEG_Image_643_x_360_pixels.png?v=1729623632&width=600" alt="Bath + Body" />
+        </div>
+        <div class="cat-body"><p>Bath + Body</p><span>120 items</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- NEW ARRIVALS PRODUCTS -->
+  <div class="section bg-blush">
+    <div class="section-header">
+      <h2 class="section-title">New <span>Arrivals</span></h2>
+      <a class="section-link">View all 1,461 →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/17755908617147SFTP68U5PVTD109SCMH_8d970b90-9dbf-4410-865b-228027afd182.png?v=1775591188&width=500" alt="New Clothing" />
+          <span class="prod-badge badge-new">NEW</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">NEW CLOTHING</p>
+          <p class="name">Curated New Styles</p>
+          <div class="price-row"><span class="price">From $28.00</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I323508051-1775426848576FDUDCMTIUBWTSYS2NAA8.jpg?v=1775426892&width=500" alt="Ferragamo Belt" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">FERRAGAMO</p>
+          <p class="name">Reversible Belt</p>
+          <div class="price-row"><span class="price">$368.95</span><span class="price-orig">$550.00</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I323334979-1775421554221F5Q2QYTCMLEMH4D2C1LH.jpg?v=1775421631&width=500" alt="Tiffany Handbag" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">TIFFANY & CO.</p>
+          <p class="name">Return to Tiffany Handbag</p>
+          <div class="price-row"><span class="price">$888.95</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/17545090993580GSH01R0TD4MXIB7AJ2U.png?v=1775846846&width=500" alt="Gift + Home" />
+          <span class="prod-badge badge-new">NEW</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">GIFT + HOME</p>
+          <p class="name">New Home Collection</p>
+          <div class="price-row"><span class="price">From $14.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRELOVED PRODUCTS -->
+  <div class="section bg-white">
+    <div class="section-header">
+      <h2 class="section-title">Preloved <span>Finds</span></h2>
+      <a class="section-link">Browse all preloved →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/collections/shutterstock_1358071934.jpg?v=1659631842&width=500" alt="Designer Handbag" />
+          <span class="prod-badge badge-preloved">PRELOVED</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">DESIGNER HANDBAGS</p>
+          <p class="name">Preloved Designer Bags</p>
+          <div class="price-row"><span class="price">From $45.00</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I323334503-1775421494316SNPB0MZHDP4J3ZAIYP8G.jpg?v=1775421522&width=500" alt="Hunter x LoveShackFancy" />
+          <span class="prod-badge badge-preloved">PRELOVED</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">HUNTER x LOVESHACKFANCY</p>
+          <p class="name">Boots Size 10</p>
+          <div class="price-row"><span class="price">$298.95</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/collections/shutterstock_1482712895.jpg?v=1659631986&width=500" alt="Jewelry + Accessories" />
+          <span class="prod-badge badge-preloved">PRELOVED</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">JEWELRY + ACCESSORIES</p>
+          <p class="name">Preloved Jewelry Collection</p>
+          <div class="price-row"><span class="price">From $12.00</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I319406238-17744623637914Y8DPRRZ6FIK2TKQIZB4.jpg?v=1774462413&width=500" alt="Louis Vuitton Pochette" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">LOUIS VUITTON</p>
+          <p class="name">Empreinte Double Zip Pochette</p>
+          <div class="price-row"><span class="price">$1,148.95</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LUXURY SECTION -->
+  <div class="section bg-blush">
+    <div class="section-header">
+      <h2 class="section-title">Luxury <span>Collection</span></h2>
+      <a class="section-link">View all 43 luxury items →</a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I320125741-17750647428291TAGVXQVDU3K1CFGITKQ.jpg?v=1775064758&width=500" alt="Longchamp Roseau Tote" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">LONGCHAMP</p>
+          <p class="name">Roseau Tote</p>
+          <div class="price-row"><span class="price">$388.95</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I319380063-17744621381687W33XZDG41IULG9JLX3G.jpg?v=1774462188&width=500" alt="Luxury Item" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">LUXURY PRELOVED</p>
+          <p class="name">Curated Luxury Piece</p>
+          <div class="price-row"><span class="price">$248.95</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I319813801-1774652835463FA99B0LKLM8KYG7WJB11.jpg?v=1774652958&width=500" alt="Boots Booties" />
+          <span class="prod-badge badge-preloved">PRELOVED</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">BOOTS + BOOTIES</p>
+          <p class="name">Preloved Boots</p>
+          <div class="price-row"><span class="price">From $38.00</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="https://shopthedaisy.com/cdn/shop/files/I323334979-1775421554232MR24UIH2HUR3R07KRH6E.jpg?v=1775421630&width=500" alt="Tiffany detail" />
+          <span class="prod-badge badge-luxury">LUXURY</span>
+          <button class="prod-wishlist">♡</button>
+        </div>
+        <div class="product-info">
+          <p class="brand">TIFFANY & CO.</p>
+          <p class="name">Return to Tiffany — Detail</p>
+          <div class="price-row"><span class="price">$888.95</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <div>
+      <h2>Win a <em>$50 Gift Card</em><br>Every Month</h2>
+      <p>Add your email and we'll enter you automatically — winner drawn monthly.</p>
+    </div>
+    <button class="btn-gold" onclick="sendPrompt('I want to enter the Shop The Daisy monthly gift card giveaway')">Enter the Giveaway ↗</button>
+  </div>
+
+  <!-- INSTAGRAM STRIP -->
+  <div class="instagram-strip">
+    <div class="insta-img"><img src="https://shopthedaisy.com/cdn/shop/files/20240305_082028.jpg?v=1715121202&width=400" alt="Daisy store photo 1" /></div>
+    <div class="insta-img"><img src="https://shopthedaisy.com/cdn/shop/files/20240402_115100.jpg?v=1715121204&width=400" alt="Daisy store photo 2" /></div>
+    <div class="insta-img"><img src="https://shopthedaisy.com/cdn/shop/files/173636295.jpg?v=1714758952&width=400" alt="Daisy store photo 3" /></div>
+    <div class="insta-img"><img src="https://shopthedaisy.com/cdn/shop/files/IMG_20240324_093245_919.jpg?v=1714758913&width=400" alt="Daisy store photo 4" /></div>
+    <div class="insta-img"><img src="https://shopthedaisy.com/cdn/shop/files/Photoroom-20240506_175025.png?v=1715121184&width=400" alt="Daisy store photo 5" /></div>
+  </div>
+
+  <!-- CONSIGN -->
+  <div class="consign-section">
+    <div class="consign-text">
+      <h2>Consign with <span>the Daisy</span></h2>
+      <p>Turn your preloved pieces into cash! We accept gently used clothing, shoes, handbags, jewelry, and accessories. Quick, easy, and fair.</p>
+      <div class="consign-steps">
+        <div class="step-item"><div class="step-num">1</div><p>Bring your items Wed–Sat, 11:00–4:45 (or by appointment)</p></div>
+        <div class="step-item"><div class="step-num">2</div><p>Our team reviews and prices your pieces fairly</p></div>
+        <div class="step-item"><div class="step-num">3</div><p>Earn when your items sell — no upfront cost to you</p></div>
+      </div>
+      <button class="btn-primary" style="margin-top:18px;" onclick="sendPrompt('Tell me more about consigning with Shop The Daisy')">Learn About Consigning ↗</button>
+    </div>
+    <div class="consign-stats">
+      <div class="stat-card"><div class="stat-num">1,461</div><div class="stat-label">Items in store</div></div>
+      <div class="stat-card"><div class="stat-num">43</div><div class="stat-label">Luxury pieces</div></div>
+      <div class="stat-card"><div class="stat-num">386</div><div class="stat-label">Gift + home items</div></div>
+      <div class="stat-card"><div class="stat-num">6 days</div><div class="stat-label">Open per week</div></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter-section">
+    <h2>Stay in the loop with the Daisy</h2>
+    <p>Specials, promos, shop events, and new arrivals — straight to your inbox.</p>
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="your@email.com" />
+      <button class="btn-subscribe">JOIN VIP</button>
+    </div>
+  </div>
+
+  <!-- STORE INFO -->
+  <div class="store-info">
+    <div class="info-block">
+      <h4>VISIT US</h4>
+      <p>102 16th Ave SW, Suite B<br>Cedar Rapids, IA 52404<br><br>319.362.3615</p>
+      <div class="social-links">
+        <button class="social-btn">Facebook</button>
+        <button class="social-btn">Instagram</button>
+      </div>
+    </div>
+    <div class="info-block">
+      <h4>STORE HOURS</h4>
+      <div class="hours-row"><span>Tuesday – Saturday</span><span>11:00 – 5:00</span></div>
+      <div class="hours-row"><span>Sunday</span><span>12:00 – 4:00</span></div>
+      <div class="hours-row"><span>Monday</span><span>Closed</span></div>
+      <p style="margin-top:10px;font-size:11px;color:#5A4050;">Consignment intake: Wed–Sat 11:00–4:45<br>Or by appointment</p>
+    </div>
+    <div class="info-block">
+      <h4>QUICK LINKS</h4>
+      <p style="line-height:2.4;">
+        <a style="color:#B89AB0;text-decoration:none;cursor:pointer;font-size:13px;">New Arrivals</a><br>
+        <a style="color:#B89AB0;text-decoration:none;cursor:pointer;font-size:13px;">Consign With Us</a><br>
+        <a style="color:#B89AB0;text-decoration:none;cursor:pointer;font-size:13px;">Luxury Collection</a><br>
+        <a style="color:#B89AB0;text-decoration:none;cursor:pointer;font-size:13px;">Gift Cards</a><br>
+        <a style="color:#B89AB0;text-decoration:none;cursor:pointer;font-size:13px;">Markdowns</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© Shop The Daisy 2026</p>
+    <div class="footer-links">
+      <a>About Us</a>
+      <a>Contact</a>
+      <a>Returns</a>
+      <a>Privacy Policy</a>
+    </div>
+  </div>
+
+</div>
